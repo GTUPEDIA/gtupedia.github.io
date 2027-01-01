@@ -203,14 +203,15 @@ function seoDescriptionBranch(branchName, courseCode, subjectCount) {
   );
 }
 
-function seoTitleSubject(subjectName, code) {
-  return `${subjectName} GTU Question Paper PDF (${code}) | ${SEO.siteName}`;
+function seoTitleSubject(subjectName, code, semester = '', courseCode = '') {
+  const semPart = semester ? ` — ${courseCode ? `${courseCode} ` : ''}Sem ${semester}` : '';
+  return `${subjectName} (${code}) GTU Question Papers & Syllabus${semPart} | ${SEO.siteName}`;
 }
 
 function seoDescriptionSubject(subjectName, code, branchName, semester, paperCount) {
-  const seasons = paperCount ? `${paperCount} season${paperCount === 1 ? '' : 's'} · ` : '';
+  const seasons = paperCount ? `${paperCount} exam season${paperCount === 1 ? '' : 's'} (Winter & Summer) · ` : '';
   return truncateMetaDescription(
-    `GTU ${subjectName} (${code}) question papers — ${branchName}, Sem ${semester}. ${seasons}Free official exam PDF downloads.`,
+    `Download GTU ${subjectName} (${code}) question paper PDFs for ${branchName}, Sem ${semester}. ${seasons}Official PDFs, syllabus & study resources.`,
   );
 }
 

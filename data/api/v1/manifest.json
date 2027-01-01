@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "generatedAt": "2026-08-25T15:05:39.309Z",
+  "generatedAt": "2027-01-01T13:27:58.334Z",
   "description": "GTUPEDIA read-only papers API for dashboard.gtupedia.com",
   "baseUrl": "https://gtupedia.com/data/api/v1/",
   "endpoints": {

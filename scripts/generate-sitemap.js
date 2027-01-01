@@ -3,6 +3,7 @@ const path = require('path');
 const {
   SEO,
   siteUrl,
+  escapeSeoHtml,
   organizationJsonLd,
   webPageJsonLd,
   learningResourceJsonLd,
@@ -512,7 +513,7 @@ function buildSubjectPage(course, subject, branches, catalog) {
   const paperCount = examSeasonCount(subject, catalog.examPapers || []);
   const papers = examPaperLinks(subject, catalog.examPapers || []);
   const syllabi = syllabusLinks(subject);
-  const title = seoTitleSubject(subject.name, code);
+  const title = seoTitleSubject(subject.name, code, subject.semester, courseCode);
   const description = seoDescriptionSubject(subject.name, code, branchName, subject.semester, paperCount);
   const syllabusHtml = syllabi.length
     ? `<h2>GTU syllabus</h2><ul>${syllabi.map(link => `<li><a href="${escapeHtml(link.url)}" rel="noopener">${escapeHtml(link.label)}</a></li>`).join('')}</ul>`
@@ -540,7 +541,7 @@ function buildSubjectPage(course, subject, branches, catalog) {
       <h2>Frequently asked questions</h2>
       <dl class="seo-faq">
         <dt>Where can I download ${escapeHtml(subject.name)} GTU question papers?</dt>
-        <dd>Official PDFs for ${escapeHtml(code)} are linked below${paperCount ? ` (${escapeHtml(paperSeasonList)})` : ''}. Each file is hosted on gtu.ac.in.</dd>
+        <dd>Official PDFs for ${escapeHtml(code)} are linked above${paperCount ? ` (${escapeHtml(paperSeasonList)})` : ''}. Each file is hosted on gtu.ac.in.</dd>
         <dt>Which branch and semester is ${escapeHtml(code)}?</dt>
         <dd>${escapeHtml(branchName)}, ${escapeHtml(semesterLabel)}, ${escapeHtml(courseLabel)}.</dd>
       </dl>`;
@@ -549,7 +550,7 @@ function buildSubjectPage(course, subject, branches, catalog) {
     title,
     description,
     path: route,
-    h1: escapeHtml(subject.name),
+    h1: escapeHtml(`${subject.name} (${code})`),
     intro: escapeHtml(`${branchName} · ${semesterLabel}${paperCount ? ` · ${paperCount} exam paper season${paperCount === 1 ? '' : 's'}` : ''}`),
     bodyHtml: `
       <p>${escapeHtml(subjectBlurb)}</p>

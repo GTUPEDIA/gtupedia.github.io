@@ -1,13 +1,13 @@
 (function loadSiteAnalytics() {
-  const id = 'G-GDFGB5ZPFK';
+  const gtmId = 'GTM-PGK2N4WS';
   window.dataLayer = window.dataLayer || [];
-  function gtag() { window.dataLayer.push(arguments); }
-  window.gtag = gtag;
-  gtag('js', new Date());
-  gtag('config', id);
+  window.dataLayer.push({
+    'gtm.start': new Date().getTime(),
+    event: 'gtm.js',
+  });
 
   const script = document.createElement('script');
   script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
-  document.head.appendChild(script);
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${gtmId}`;
+  document.head.insertBefore(script, document.head.firstChild);
 })();
